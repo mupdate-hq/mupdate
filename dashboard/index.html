@@ -1,0 +1,44 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>דשבורד · Migdal Update</title>
+<!-- העמוד /dashboard/ באתר (21.12.2026). מקור: tools/analytics/dashboard-page.html, מועתק ל-<site>/dashboard/index.html.
+     הוא רק מסגרת: הדשבורד עצמו הוא ה-web app של Apps Script, והנתונים נעולים שם בסיסמה (Code.gs · checkPass_). -->
+<style>
+@font-face{font-family:"RagSans";src:url("../assets/fonts/1_RagSans-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+html,body{margin:0;height:100%;background:#0f1222;color:#fff;font-family:"RagSans",system-ui,sans-serif}
+body{display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+header b{font-size:18px;margin-left:auto}
+nav button{font:inherit;font-weight:700;font-size:14px;color:#fff;background:transparent;border:1px solid #3a4170;border-radius:999px;padding:6px 14px;cursor:pointer}
+nav button[aria-pressed="true"]{background:#2A49AD;border-color:#2A49AD}
+iframe{flex:1;width:100%;border:0;background:#0f1222}
+</style>
+</head>
+<body>
+<header>
+  <b>Migdal Update · דשבורד</b>
+  <nav>
+    <button type="button" data-page="" aria-pressed="true">דופק</button>
+    <button type="button" data-page="dashboard" aria-pressed="false">מד השימוש המלא</button>
+  </nav>
+</header>
+<iframe id="app" title="דשבורד" src="https://script.google.com/macros/s/AKfycbyV4b6Fh5XhFMla-E_DsvemR_Koj5jUXeaHIAWiJ8DPVbpzYXYZVsaNbjYvvPqIftqn/exec" allow="clipboard-write"></iframe>
+<script>
+(function () {
+  var BASE = "https://script.google.com/macros/s/AKfycbyV4b6Fh5XhFMla-E_DsvemR_Koj5jUXeaHIAWiJ8DPVbpzYXYZVsaNbjYvvPqIftqn/exec", frame = document.getElementById("app");
+  var btns = document.querySelectorAll("nav button");
+  function go(page) {
+    frame.src = page ? BASE + "?page=" + page : BASE;
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-page") === page)); });
+    history.replaceState(null, "", page ? "#" + page : location.pathname);
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { go(b.getAttribute("data-page")); }); });
+  if (location.hash === "#dashboard") go("dashboard");
+})();
+</script>
+</body>
+</html>
