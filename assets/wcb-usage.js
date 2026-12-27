@@ -19,14 +19,14 @@
 
    כיבוי לעצמך: ?usage=off פעם אחת (נשמר בדפדפן). הפעלה מחדש / מצב בדיקה: ?usage=on.
    תום: ?fb=tom משתיק את הדפדפן לצמיתות (D-088); ?fb=tom&usage=on — בדיקה חד-פעמית של המד, who=tom.
-   https://docs.google.com/forms/d/e/1FAIpQLSfN6CkihxBxq0emu_aaa4KG6mADu8WS7IB-HNe81OH-TqvCUQ/formResponse, {"v": "entry.485774340", "ts": "entry.1819261816", "vid": "entry.967215260", "sid": "entry.1696869490", "who": "entry.1157343422", "c": "entry.470266518", "issue": "entry.1416138681", "path": "entry.42935977", "variant": "entry.1251844908", "dev": "entry.1781464113", "ev": "entry.772113872", "target": "entry.1120225024", "item": "entry.2142223448", "value": "entry.920390874", "num": "entry.1454118652", "meta": "entry.1468484658"} ו-2027-04-02 מוחלפים בזמן הבנייה מ-tools/analytics/config.json.
+   https://docs.google.com/forms/d/e/1FAIpQLSfN6CkihxBxq0emu_aaa4KG6mADu8WS7IB-HNe81OH-TqvCUQ/formResponse, {"v": "entry.485774340", "ts": "entry.1819261816", "vid": "entry.967215260", "sid": "entry.1696869490", "who": "entry.1157343422", "c": "entry.470266518", "issue": "entry.1416138681", "path": "entry.42935977", "variant": "entry.1251844908", "dev": "entry.1781464113", "ev": "entry.772113872", "target": "entry.1120225024", "item": "entry.2142223448", "value": "entry.920390874", "num": "entry.1454118652", "meta": "entry.1468484658"} ו-2028-04-02 מוחלפים בזמן הבנייה מ-tools/analytics/config.json.
    ============================================================ */
 (function(){
   "use strict";
 
   var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfN6CkihxBxq0emu_aaa4KG6mADu8WS7IB-HNe81OH-TqvCUQ/formResponse";
   var E = {"v": "entry.485774340", "ts": "entry.1819261816", "vid": "entry.967215260", "sid": "entry.1696869490", "who": "entry.1157343422", "c": "entry.470266518", "issue": "entry.1416138681", "path": "entry.42935977", "variant": "entry.1251844908", "dev": "entry.1781464113", "ev": "entry.772113872", "target": "entry.1120225024", "item": "entry.2142223448", "value": "entry.920390874", "num": "entry.1454118652", "meta": "entry.1468484658"};
-  var KILL_DATE = "2027-04-02";       /* אחרי התאריך הזה המד שותק — גם בדפים שלא ייאספו חזרה */
+  var KILL_DATE = "2028-04-02";       /* אחרי התאריך הזה המד שותק — גם בדפים שלא ייאספו חזרה */
   var VERSION = "1";
   var SITE_PREFIX = "/weekly-competitive-brief";
   var K = { vid:"wcbu:vid", born:"wcbu:born", seen:"wcbu:seen", off:"wcbu:off" };
