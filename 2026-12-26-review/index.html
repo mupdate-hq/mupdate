@@ -1568,6 +1568,25 @@ body{padding-bottom:64px}
 .sv form .sv-privacy{margin-top:20px; font-size:13px}
 .sv button:focus-visible,.sv textarea:focus-visible{outline:3px solid var(--mig-blue); outline-offset:2px}
 @media print{.sv{display:none !important}}
+.svpop{position:fixed; inset-inline:0; bottom:0; z-index:70; padding:18px 18px calc(14px + env(safe-area-inset-bottom)); background:var(--mig-white); border-top:1px solid var(--mig-line); border-radius:18px 18px 0 0; box-shadow:0 -10px 30px rgba(2,1,64,.2); color:var(--mig-ink-2); animation:svpop .25s ease-out}
+.svpop b{display:block; font-weight:700; font-size:18px; line-height:1.35; color:var(--mig-ink)}
+.svpop p{margin:4px 0 0; font-size:14px; line-height:1.5; color:var(--mig-gray-700)}
+.svpop-row{display:flex; align-items:center; gap:6px; margin-top:12px}
+.svpop button{min-height:44px; border:0; font-family:var(--font); font-size:15px; font-weight:700; cursor:pointer}
+.svpop .sv-go{padding:10px 24px; border-radius:999px; background:var(--mig-blue); color:#fff}
+.svpop .svpop-t{padding:10px 12px; background:none; color:var(--mig-blue)}
+.svpop button:focus-visible{outline:3px solid var(--mig-blue); outline-offset:2px}
+/* מעל סרגל השמע, ובמסך ההאזנה המלא מתחת לכותרת, כדי שכפתורי הנגן יישארו פנויים */
+body.np-on .svpop{bottom:calc(66px + env(safe-area-inset-bottom)); padding-bottom:14px}
+body:has(#plAudio:not([hidden])) .svpop{top:calc(84px + env(safe-area-inset-top)); bottom:auto; inset-inline:16px; border-radius:18px}
+@media (min-width:1024px){
+  .svpop,body.np-on .svpop{inset-inline:auto 24px; bottom:24px; width:380px; border:1px solid var(--mig-line); border-radius:18px}
+  body.np-on .svpop{bottom:90px}
+  body:has(#plAudio:not([hidden])) .svpop{bottom:auto; inset-inline:auto 24px}
+}
+@keyframes svpop{from{transform:translateY(24px); opacity:0}}
+@media (prefers-reduced-motion:reduce){.svpop{animation:none}}
+@media print{.svpop{display:none !important}}
 
 /* גרסת הריוויו: רצועת המשוב נערמת מעל סרגל השמע, ושורת המשוב בסיפור גלויה בלי ״הרחבה״ */
 body.np-on .fbbar,body.np-on .fbpanel{bottom:calc(66px + env(safe-area-inset-bottom))}
@@ -2097,11 +2116,13 @@ window.M2 = {"issue": "2026-12-26", "range": "19–26.12", "total": 7, "art": ".
    נשלח רק בלחיצה על ״שליחה״. מה שלא יצא נשמר במכשיר ונשלח שוב; שורה כפולה מתבטלת בסיכום (report.py). */
 (function(){
   "use strict";
-  var SV = {"id": "sv1", "title": "סקר קצר על Migdal Update", "lead": "9 שאלות, בערך דקה. אפשר לדלג על כל שאלה.", "privacy": "התשובות נשמרות בלי שם, כדי לשפר את הגיליון. נא לא לכתוב כאן פרטים אישיים או מידע פנימי.", "repeat_days": 56, "questions": [{"id": "worth", "type": "scale", "text": "כמה הגיליון שווה את הזמן?", "min": "בכלל לא", "max": "מאוד"}, {"id": "new", "type": "one", "text": "כמה ממה שמופיע בגיליון חדש לך?", "options": [["most", "הרוב"], ["half", "בערך חצי"], ["few", "מעט"], ["none", "כמעט כלום"]]}, {"id": "used", "type": "many", "text": "מה יצא לך לעשות עם משהו מהגיליון?", "hint": "אפשר לבחור כמה", "options": [["meeting", "עלה בישיבה או בשיחה"], ["decision", "עזר בהחלטה או במשימה"], ["forward", "העברתי הלאה"], ["none", "עוד לא יצא"]], "exclusive": "none"}, {"id": "length", "type": "one", "text": "איך האורך?", "options": [["short", "קצר מדי"], ["right", "בדיוק"], ["long", "ארוך מדי"]]}, {"id": "format", "type": "one", "text": "איך נוח לך לצרוך אותו?", "options": [["read", "בקריאה"], ["listen", "בהאזנה"], ["both", "גם וגם"], ["skim", "רק הכותרות"]]}, {"id": "topics", "type": "many", "text": "על מה כדאי שיהיה יותר?", "hint": "אפשר לבחור כמה", "options": [["competitors", "מהלכים של המתחרים"], ["savings", "פנסיה, גמל וחיסכון"], ["insurance", "ביטוח כללי ובריאות"], ["banks", "בנקים, אשראי ופינטק"], ["ai", "AI וחדשנות"], ["regulation", "רגולציה"], ["world", "חו״ל"]]}, {"id": "trust", "type": "scale", "text": "כמה אפשר לסמוך על המידע בגיליון?", "min": "בכלל לא", "max": "לגמרי"}, {"id": "miss", "type": "one", "text": "אם הגיליון יפסיק לצאת, כמה הוא יחסר לך?", "options": [["very", "מאוד"], ["some", "קצת"], ["not", "לא יחסר"]]}, {"id": "change", "type": "text", "text": "מה הדבר האחד שכדאי לשנות או להוסיף?"}]}, FORM = "https://docs.google.com/forms/d/e/1FAIpQLSer8TcfY-pAcTXni724PGqFA2OpdS2VVyIx9VQIwmmgz84_hQ/formResponse", F = {"type": "entry.681001829", "issue": "entry.1921877366", "reviewer": "entry.586781876", "version": "entry.1261356637", "itemId": "entry.334186612", "itemTitle": "entry.538858533", "pillar": "entry.413681537", "verdict": "entry.1428956191", "reason": "entry.1298470883", "note": "entry.1559835549"};
+  var SV = {"id": "sv1", "title": "סקר קצר על Migdal Update", "lead": "9 שאלות, בערך דקה. אפשר לדלג על כל שאלה.", "privacy": "התשובות נשמרות בלי שם, כדי לשפר את הגיליון. נא לא לכתוב כאן פרטים אישיים או מידע פנימי.", "repeat_days": 56, "popup": "preview", "questions": [{"id": "worth", "type": "scale", "text": "כמה הגיליון שווה את הזמן?", "min": "בכלל לא", "max": "מאוד"}, {"id": "new", "type": "one", "text": "כמה ממה שמופיע בגיליון חדש לך?", "options": [["most", "הרוב"], ["half", "בערך חצי"], ["few", "מעט"], ["none", "כמעט כלום"]]}, {"id": "used", "type": "many", "text": "מה יצא לך לעשות עם משהו מהגיליון?", "hint": "אפשר לבחור כמה", "options": [["meeting", "עלה בישיבה או בשיחה"], ["decision", "עזר בהחלטה או במשימה"], ["forward", "העברתי הלאה"], ["none", "עוד לא יצא"]], "exclusive": "none"}, {"id": "length", "type": "one", "text": "איך האורך?", "options": [["short", "קצר מדי"], ["right", "בדיוק"], ["long", "ארוך מדי"]]}, {"id": "format", "type": "one", "text": "איך נוח לך לצרוך אותו?", "options": [["read", "בקריאה"], ["listen", "בהאזנה"], ["both", "גם וגם"], ["skim", "רק הכותרות"]]}, {"id": "topics", "type": "many", "text": "על מה כדאי שיהיה יותר?", "hint": "אפשר לבחור כמה", "options": [["competitors", "מהלכים של המתחרים"], ["savings", "פנסיה, גמל וחיסכון"], ["insurance", "ביטוח כללי ובריאות"], ["banks", "בנקים, אשראי ופינטק"], ["ai", "AI וחדשנות"], ["regulation", "רגולציה"], ["world", "חו״ל"]]}, {"id": "trust", "type": "scale", "text": "כמה אפשר לסמוך על המידע בגיליון?", "min": "בכלל לא", "max": "לגמרי"}, {"id": "miss", "type": "one", "text": "אם הגיליון יפסיק לצאת, כמה הוא יחסר לך?", "options": [["very", "מאוד"], ["some", "קצת"], ["not", "לא יחסר"]]}, {"id": "change", "type": "text", "text": "מה הדבר האחד שכדאי לשנות או להוסיף?"}]}, FORM = "https://docs.google.com/forms/d/e/1FAIpQLSer8TcfY-pAcTXni724PGqFA2OpdS2VVyIx9VQIwmmgz84_hQ/formResponse", F = {"type": "entry.681001829", "issue": "entry.1921877366", "reviewer": "entry.586781876", "version": "entry.1261356637", "itemId": "entry.334186612", "itemTitle": "entry.538858533", "pillar": "entry.413681537", "verdict": "entry.1428956191", "reason": "entry.1298470883", "note": "entry.1559835549"};
   var ISSUE = document.body.dataset.issue || "", VERSION = document.body.dataset.skillVersion || "";
   /* אנונימי תמיד, גם כשהלינק נושא שם. רק שמות בדיקה עוברים, כדי שיסוננו */
   var fb = (new URLSearchParams(location.search).get("fb") || "").toLowerCase();
-  var WHO = ["tom", "smoketest", "smoke", "tester", "test"].indexOf(fb) >= 0 ? fb : "anon";
+  /* popup ב-questions.json: "on" לכולם · "preview" רק עם ?survey=popup בכתובת, נרשם כבדיקה ובלי זיכרון בין כניסות · "off" */
+  var PREVIEW = SV.popup === "preview" && new URLSearchParams(location.search).get("survey") === "popup";
+  var WHO = PREVIEW ? "test" : ["tom", "smoketest", "smoke", "tester", "test"].indexOf(fb) >= 0 ? fb : "anon";
   var KEY = "wcb-sv:" + SV.id + (WHO === "anon" ? "" : ":" + WHO);
 
   var st = {};
@@ -2256,6 +2277,69 @@ window.M2 = {"issue": "2026-12-26", "range": "19–26.12", "total": 7, "art": ".
       var panel = document.querySelector(".fbpanel"); if (panel) panel.hidden = true;
       open();
     });
+  }
+  /* ---------- הפופאפ: גיליון תחתון קטן, בלי לעצור את השמע ובלי לחסום את הדף ----------
+     מתי: 6 שניות אחרי הכניסה, או 2 שניות אחרי Play, המוקדם מביניהם. ״אחר כך״ מחזיר אותו בסוף ההאזנה או בסוף הקריאה,
+     ומי שיצא לפני כן יראה אותו בכניסה הבאה. ״דלג״ מסתיר עד הגיליון הבא. מי שכבר ענה לא רואה אותו. */
+  var WAIT = 6, WAIT_AUDIO = 2, pop = null, popLater = null, read = 0, heard = 0, endRead = false, endAudio = false;
+  var shown = 0, later = "", skipped = !PREVIEW && st.skip === ISSUE;
+  function aud(){ return document.getElementById("aud"); }
+  function playing(){ var a = aud(); return !!a && !a.paused && !a.ended; }
+  function inView(e){ if (!e) return false; var r = e.getBoundingClientRect(); return r.height > 0 && r.top < innerHeight && r.bottom > 0; }
+  function blocked(){
+    var tour = document.getElementById("ob2-root"), panel = document.querySelector(".fbpanel");
+    return document.hidden || !form.hidden || inView(box) || (tour && !tour.hidden) || (panel && !panel.hidden);
+  }
+  function popClose(){ if (pop) { pop.remove(); pop = null; } }
+  function popLabel(){ if (popLater) popLater.textContent = playing() ? "אחרי ההאזנה" : "בסוף הקריאה"; }
+  function popShow(){
+    var again = shown > 0;
+    shown += 1;
+    pop = el("div", "svpop"); pop.setAttribute("role", "region"); pop.setAttribute("aria-label", "הזמנה לסקר");
+    var say = el("div"); say.setAttribute("role", "status");
+    say.appendChild(el("b", "", "נשמח לחוות דעת, כדי שנדע להשתפר"));
+    say.appendChild(el("p", "", "סקר קצר של " + SV.questions.length + " שאלות, בערך דקה, בלי שם."));
+    var row = el("div", "svpop-row"), go = btn("sv-go", "לסקר"), skip = btn("svpop-t", "דלג");
+    go.addEventListener("click", function(){
+      popClose();
+      var pl = document.getElementById("plAudio");
+      if (pl && !pl.hidden) {   /* סגירת המסך חוזרת צעד בהיסטוריה, והדפדפן משחזר גלילה: פותחים רק אחרי זה */
+        window.addEventListener("popstate", function(){ setTimeout(open, 60); }, { once:true });
+        pl.querySelector("[data-close]").click();
+      } else open();
+    });
+    skip.addEventListener("click", function(){ skipped = true; if (!PREVIEW) { st.skip = ISSUE; save(); } popClose(); });
+    row.appendChild(go);
+    popLater = null;
+    if (!again){
+      popLater = btn("svpop-t", "");
+      popLater.addEventListener("click", function(){ later = playing() ? "audio" : "read"; popClose(); });
+      popLabel(); row.appendChild(popLater);
+    }
+    row.appendChild(skip);
+    pop.appendChild(say); pop.appendChild(row);
+    document.body.appendChild(pop);
+  }
+  function popTick(){
+    if (pop) { popLabel(); if (!form.hidden) popClose(); return; }
+    if (skipped || shown >= 2 || (!PREVIEW && recent()) || (PREVIEW && st.n)) return;
+    if (!document.hidden && playing()) heard += 1;
+    else if (!document.hidden) read += 1;
+    if (inView(document.getElementById("archive"))) endRead = true;
+    if (blocked()) return;
+    var due = later ? endAudio || (endRead && !playing())
+                    : playing() ? heard >= WAIT_AUDIO : read >= WAIT || endAudio || endRead;
+    if (due) popShow();
+  }
+  if (SV.popup === "on" || PREVIEW){
+    if (PREVIEW) st.n = 0;
+    if (aud()) aud().addEventListener("ended", function(){ endAudio = true; });
+    /* עצירה ב-X אחרי ״אחרי ההאזנה״ = ההאזנה נגמרה */
+    ["npStop", "plStop"].forEach(function(id){
+      var b = document.getElementById(id);
+      if (b) b.addEventListener("click", function(){ if (later === "audio") endAudio = true; });
+    });
+    setInterval(popTick, 1000);
   }
   idle();
   if (location.hash === "#survey") open();
