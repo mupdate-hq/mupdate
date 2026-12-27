@@ -1548,6 +1548,28 @@ body.np-on{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 }
 body{padding-bottom:64px}
 
+/* ---------------- סקר משתמשים (tools/survey) ---------------- */
+.sv{margin:32px 0 0; padding:20px 18px; background:var(--mig-white); border:1px solid var(--mig-line); border-radius:16px; color:var(--mig-ink-2); scroll-margin-top:76px}
+.sv h2{margin:0 0 4px; font-size:20px; font-weight:700; color:var(--mig-ink)}
+.sv p{margin:0; font-size:14px; line-height:1.5; color:var(--mig-gray-700)}
+.sv [hidden]{display:none !important}
+.sv fieldset{margin:22px 0 0; padding:0; border:0; min-width:0}
+.sv legend{padding:0; margin:0 0 10px; font-size:16px; font-weight:700; color:var(--mig-ink)}
+.sv legend small{font-size:13px; font-weight:400; color:var(--mig-gray-700)}
+.sv .sv-opts{display:flex; flex-wrap:wrap; gap:8px}
+.sv .sv-opts button{min-height:44px; padding:8px 16px; border-radius:999px; border:1px solid var(--mig-line); background:none; font-family:var(--font); font-size:15px; font-weight:700; color:var(--mig-ink-2); cursor:pointer}
+.sv .sv-opts button:hover{border-color:var(--mig-ink-2)}
+.sv .sv-opts button[aria-pressed="true"]{background:var(--mig-ink-2); border-color:var(--mig-ink-2); color:#fff}
+.sv .sv-scale{flex-wrap:nowrap; max-width:380px}
+.sv .sv-scale button{flex:1; padding:8px 0}
+.sv .sv-ends{display:flex; justify-content:space-between; max-width:380px; margin-top:6px; font-size:13px; color:var(--mig-gray-700)}
+.sv textarea{display:block; width:100%; box-sizing:border-box; min-height:88px; resize:vertical; padding:10px 12px; border:1px solid var(--mig-line); border-radius:10px; background:var(--mig-mist); font-family:var(--font); font-size:16px; color:var(--mig-ink-2)}
+.sv .sv-go{min-height:44px; margin-top:14px; padding:10px 22px; border:0; border-radius:999px; background:var(--mig-blue); font-family:var(--font); font-size:15px; font-weight:700; color:#fff; cursor:pointer}
+.sv .sv-msg{margin-top:10px}
+.sv form .sv-privacy{margin-top:20px; font-size:13px}
+.sv button:focus-visible,.sv textarea:focus-visible{outline:3px solid var(--mig-blue); outline-offset:2px}
+@media print{.sv{display:none !important}}
+
 /* גרסת הריוויו: רצועת המשוב נערמת מעל סרגל השמע, ושורת המשוב בסיפור גלויה בלי ״הרחבה״ */
 body.np-on .fbbar,body.np-on .fbpanel{bottom:calc(66px + env(safe-area-inset-bottom))}
 @media (min-width:1024px){ body.np-on .fbbar,body.np-on .fbpanel{bottom:90px} }
@@ -2066,6 +2088,179 @@ window.M2 = {"issue": "2026-12-26", "range": "19–26.12", "total": 7, "art": "a
 
   window.addEventListener("pagehide", flush);
   count();
+  flush();
+})();
+
+/* ================= סקר משתמשים (tools/survey) =================
+   כל תשובה = שורה אחת בגיליון המשוב, type=survey:
+     item_id = <סקר>-<שאלה> · item_title = נוסח השאלה · verdict = קוד · reason = התשובה במילים ·
+     note = טקסט חופשי · pillar = <מזהה אקראי של הסקר בדפדפן>.<מספר המילוי>
+   נשלח רק בלחיצה על ״שליחה״. מה שלא יצא נשמר במכשיר ונשלח שוב; שורה כפולה מתבטלת בסיכום (report.py). */
+(function(){
+  "use strict";
+  var SV = {"id": "sv1", "title": "סקר קצר על Migdal Update", "lead": "9 שאלות, בערך דקה. אפשר לדלג על כל שאלה.", "privacy": "התשובות נשמרות בלי שם, כדי לשפר את הגיליון. נא לא לכתוב כאן פרטים אישיים או מידע פנימי.", "repeat_days": 56, "questions": [{"id": "worth", "type": "scale", "text": "כמה הגיליון שווה את הזמן?", "min": "בכלל לא", "max": "מאוד"}, {"id": "new", "type": "one", "text": "כמה ממה שמופיע בגיליון חדש לך?", "options": [["most", "הרוב"], ["half", "בערך חצי"], ["few", "מעט"], ["none", "כמעט כלום"]]}, {"id": "used", "type": "many", "text": "מה יצא לך לעשות עם משהו מהגיליון?", "hint": "אפשר לבחור כמה", "options": [["meeting", "עלה בישיבה או בשיחה"], ["decision", "עזר בהחלטה או במשימה"], ["forward", "העברתי הלאה"], ["none", "עוד לא יצא"]], "exclusive": "none"}, {"id": "length", "type": "one", "text": "איך האורך?", "options": [["short", "קצר מדי"], ["right", "בדיוק"], ["long", "ארוך מדי"]]}, {"id": "format", "type": "one", "text": "איך נוח לך לצרוך אותו?", "options": [["read", "בקריאה"], ["listen", "בהאזנה"], ["both", "גם וגם"], ["skim", "רק הכותרות"]]}, {"id": "topics", "type": "many", "text": "על מה כדאי שיהיה יותר?", "hint": "אפשר לבחור כמה", "options": [["competitors", "מהלכים של המתחרים"], ["savings", "פנסיה, גמל וחיסכון"], ["insurance", "ביטוח כללי ובריאות"], ["banks", "בנקים, אשראי ופינטק"], ["ai", "AI וחדשנות"], ["regulation", "רגולציה"], ["world", "חו״ל"]]}, {"id": "trust", "type": "scale", "text": "כמה אפשר לסמוך על המידע בגיליון?", "min": "בכלל לא", "max": "לגמרי"}, {"id": "miss", "type": "one", "text": "אם הגיליון יפסיק לצאת, כמה הוא יחסר לך?", "options": [["very", "מאוד"], ["some", "קצת"], ["not", "לא יחסר"]]}, {"id": "change", "type": "text", "text": "מה הדבר האחד שכדאי לשנות או להוסיף?"}]}, FORM = "https://docs.google.com/forms/d/e/1FAIpQLSer8TcfY-pAcTXni724PGqFA2OpdS2VVyIx9VQIwmmgz84_hQ/formResponse", F = {"type": "entry.681001829", "issue": "entry.1921877366", "reviewer": "entry.586781876", "version": "entry.1261356637", "itemId": "entry.334186612", "itemTitle": "entry.538858533", "pillar": "entry.413681537", "verdict": "entry.1428956191", "reason": "entry.1298470883", "note": "entry.1559835549"};
+  var ISSUE = document.body.dataset.issue || "", VERSION = document.body.dataset.skillVersion || "";
+  /* אנונימי תמיד, גם כשהלינק נושא שם. רק שמות בדיקה עוברים, כדי שיסוננו */
+  var fb = (new URLSearchParams(location.search).get("fb") || "").toLowerCase();
+  var WHO = ["tom", "smoketest", "smoke", "tester", "test"].indexOf(fb) >= 0 ? fb : "anon";
+  var KEY = "wcb-sv:" + SV.id + (WHO === "anon" ? "" : ":" + WHO);
+
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){}
+  st.draft = st.draft || {}; st.queue = st.queue || []; st.n = st.n || 0;
+  if (!st.rid) st.rid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+
+  function body(row){
+    var p = new URLSearchParams();
+    Object.keys(row).forEach(function(k){ if (F[k] && row[k]) p.set(F[k], String(row[k])); });
+    return p;
+  }
+  var busy = null;
+  function flush(){
+    if (busy) return busy;
+    busy = drain();
+    busy.then(function(){ busy = null; });
+    return busy;
+  }
+  async function drain(){
+    while (st.queue.length){
+      var row = st.queue[0];
+      try { await fetch(FORM, { method:"POST", mode:"no-cors", body:body(row), keepalive:true }); }
+      catch(e){ break; }
+      st.queue.shift();
+      save();
+    }
+    return st.queue.length === 0;
+  }
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function btn(cls, text){ var b = el("button", cls, text); b.type = "button"; return b; }
+
+  var box = el("section", "sv"); box.id = "survey"; box.setAttribute("aria-labelledby", "svTitle");
+  var h = el("h2", "", SV.title); h.id = "svTitle"; h.tabIndex = -1;
+  var lead = el("p"), start = btn("sv-go", ""), form = el("form"), msg = el("p", "sv-msg");
+  form.hidden = true; form.noValidate = true;
+  msg.setAttribute("role", "status");
+  [h, lead, start, form, msg].forEach(function(x){ box.appendChild(x); });
+
+  var painters = [];
+  SV.questions.forEach(function(q){
+    var fs = el("fieldset"), lg = el("legend", "", q.text);
+    if (q.hint) { lg.appendChild(document.createTextNode(" ")); lg.appendChild(el("small", "", q.hint)); }
+    fs.appendChild(lg);
+    if (q.type === "text"){
+      var ta = el("textarea"); ta.maxLength = 1500; ta.setAttribute("aria-label", q.text);
+      ta.addEventListener("input", function(){ st.draft[q.id] = ta.value; save(); });
+      painters.push(function(){ ta.value = st.draft[q.id] || ""; });
+      fs.appendChild(ta);
+    } else {
+      var opts = q.type === "scale" ? [1,2,3,4,5].map(function(n){ return [String(n), String(n)]; }) : q.options;
+      var row = el("div", "sv-opts" + (q.type === "scale" ? " sv-scale" : ""));
+      var bs = opts.map(function(o){
+        var b = btn("", o[1]);
+        if (o[0] === "1" && q.min) b.setAttribute("aria-label", "1, " + q.min);
+        if (o[0] === "5" && q.max) b.setAttribute("aria-label", "5, " + q.max);
+        b.addEventListener("click", function(){
+          var cur = st.draft[q.id] || [], on = cur.indexOf(o[0]) >= 0;
+          if (on) cur = cur.filter(function(c){ return c !== o[0]; });
+          else if (q.type !== "many" || o[0] === q.exclusive) cur = [o[0]];
+          else cur = cur.filter(function(c){ return c !== q.exclusive; }).concat(o[0]);
+          st.draft[q.id] = cur; save(); paint();
+        });
+        row.appendChild(b);
+        return b;
+      });
+      var paint = function(){
+        var cur = st.draft[q.id] || [];
+        bs.forEach(function(b, i){ b.setAttribute("aria-pressed", String(cur.indexOf(opts[i][0]) >= 0)); });
+      };
+      painters.push(paint);
+      fs.appendChild(row);
+      if (q.type === "scale"){
+        var ends = el("div", "sv-ends"); ends.setAttribute("aria-hidden", "true");
+        ends.appendChild(el("span", "", q.min)); ends.appendChild(el("span", "", q.max));
+        fs.appendChild(ends);
+      }
+    }
+    form.appendChild(fs);
+  });
+  form.appendChild(el("p", "sv-privacy", SV.privacy));
+  var send = el("button", "sv-go", "שליחה"); send.type = "submit";
+  form.appendChild(send);
+
+  function answers(){
+    var out = [];
+    SV.questions.forEach(function(q){
+      var a = st.draft[q.id], codes = "", words = "", note = "";
+      if (q.type === "text") note = (a || "").trim();
+      else if (a && a.length){
+        var pick = q.type === "scale" ? a.map(function(c){ return [c, c]; }) : q.options.filter(function(o){ return a.indexOf(o[0]) >= 0; });
+        codes = pick.map(function(o){ return o[0]; }).join(",");
+        words = pick.map(function(o){ return o[1]; }).join(" · ");
+      }
+      if (codes || note) out.push({ itemId:SV.id + "-" + q.id, itemTitle:q.text, verdict:codes, reason:words, note:note });
+    });
+    return out;
+  }
+
+  var link = null;
+  function recent(){ return st.at && Date.now() - st.at < SV.repeat_days * 86400000; }
+  function idle(){
+    form.hidden = true; start.hidden = false;
+    lead.textContent = recent() ? "כבר ענית, תודה. אפשר לענות שוב בכל גיליון." : SV.lead;
+    start.textContent = recent() ? "לענות שוב" : "לסקר";
+    if (link) link.hidden = !!recent();
+  }
+  function open(){
+    painters.forEach(function(p){ p(); });
+    form.hidden = false; start.hidden = true; msg.textContent = "";
+    lead.textContent = SV.lead;
+    box.scrollIntoView();
+    h.focus({ preventScroll:true });
+  }
+  start.addEventListener("click", open);
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var rows = answers();
+    if (!rows.length){ msg.textContent = "עוד לא נבחרה תשובה."; return; }
+    st.n += 1; st.at = Date.now();
+    rows.forEach(function(r){
+      r.type = "survey"; r.issue = ISSUE; r.version = VERSION; r.reviewer = WHO; r.pillar = st.rid + "." + st.n;
+      st.queue.push(r);
+    });
+    st.draft = {}; save(); idle();
+    lead.textContent = "";
+    msg.textContent = "שולח…";
+    box.scrollIntoView();
+    flush().then(function(ok){
+      msg.textContent = ok ? "התשובות נשלחו. תודה!" : "אין כרגע חיבור. התשובות שמורות במכשיר ויישלחו בכניסה הבאה.";
+    });
+  });
+
+  var foot = document.querySelector("main footer.end");
+  if (foot) foot.parentNode.insertBefore(box, foot);
+  else (document.querySelector("main") || document.body).appendChild(box);
+
+  /* כפתור ברצועת המשוב, רק למי שעוד לא ענה */
+  var miss = document.querySelector(".fbbar [data-fbmiss]");
+  if (miss){
+    link = btn("", "סקר קצר"); link.setAttribute("data-survey-open", "");
+    miss.parentNode.insertBefore(link, miss.nextSibling);
+    link.addEventListener("click", function(){
+      var panel = document.querySelector(".fbpanel"); if (panel) panel.hidden = true;
+      open();
+    });
+  }
+  idle();
+  if (location.hash === "#survey") open();
+  window.addEventListener("online", flush);
   flush();
 })();
 
