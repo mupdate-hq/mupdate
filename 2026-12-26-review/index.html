@@ -1568,23 +1568,16 @@ body{padding-bottom:64px}
 .sv form .sv-privacy{margin-top:20px; font-size:13px}
 .sv button:focus-visible,.sv textarea:focus-visible{outline:3px solid var(--mig-blue); outline-offset:2px}
 @media print{.sv{display:none !important}}
-.svpop{position:fixed; inset-inline:0; bottom:0; z-index:70; padding:18px 18px calc(14px + env(safe-area-inset-bottom)); background:var(--mig-white); border-top:1px solid var(--mig-line); border-radius:18px 18px 0 0; box-shadow:0 -10px 30px rgba(2,1,64,.2); color:var(--mig-ink-2); animation:svpop .25s ease-out}
-.svpop b{display:block; font-weight:700; font-size:18px; line-height:1.35; color:var(--mig-ink)}
-.svpop p{margin:4px 0 0; font-size:14px; line-height:1.5; color:var(--mig-gray-700)}
-.svpop-row{display:flex; align-items:center; gap:6px; margin-top:12px}
-.svpop button{min-height:44px; border:0; font-family:var(--font); font-size:15px; font-weight:700; cursor:pointer}
-.svpop .sv-go{padding:10px 24px; border-radius:999px; background:var(--mig-blue); color:#fff}
-.svpop .svpop-t{padding:10px 12px; background:none; color:var(--mig-blue)}
+/* הפופאפ: באמצע המסך (המפעיל, 27.12). ההחשכה היא צל ולא שכבה, ולכן כפתורי הנגן ממשיכים לעבוד */
+.svpop{position:fixed; inset:0; z-index:70; margin:auto; width:min(360px,calc(100% - 40px)); height:fit-content; box-sizing:border-box; padding:26px 22px 14px; background:var(--mig-white); border-radius:20px; box-shadow:0 0 0 100vmax rgba(2,1,64,.5),0 18px 50px rgba(2,1,64,.35); color:var(--mig-ink-2); text-align:center; outline:none; animation:svpop .25s ease-out}
+.svpop b{display:block; font-weight:700; font-size:21px; line-height:1.3; color:var(--mig-ink)}
+.svpop p{margin:8px 0 0; font-size:15px; line-height:1.5; color:var(--mig-gray-700)}
+.svpop-row{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 12px; margin-top:20px}
+.svpop button{min-height:44px; border:0; font-family:var(--font); font-size:16px; font-weight:700; cursor:pointer}
+.svpop .sv-go{flex:1 0 100%; padding:12px 24px; border-radius:999px; background:var(--mig-blue); color:#fff}
+.svpop .svpop-t{padding:10px 14px; background:none; color:var(--mig-blue)}
 .svpop button:focus-visible{outline:3px solid var(--mig-blue); outline-offset:2px}
-/* מעל סרגל השמע, ובמסך ההאזנה המלא מתחת לכותרת, כדי שכפתורי הנגן יישארו פנויים */
-body.np-on .svpop{bottom:calc(66px + env(safe-area-inset-bottom)); padding-bottom:14px}
-body:has(#plAudio:not([hidden])) .svpop{top:calc(84px + env(safe-area-inset-top)); bottom:auto; inset-inline:16px; border-radius:18px}
-@media (min-width:1024px){
-  .svpop,body.np-on .svpop{inset-inline:auto 24px; bottom:24px; width:380px; border:1px solid var(--mig-line); border-radius:18px}
-  body.np-on .svpop{bottom:90px}
-  body:has(#plAudio:not([hidden])) .svpop{bottom:auto; inset-inline:auto 24px}
-}
-@keyframes svpop{from{transform:translateY(24px); opacity:0}}
+@keyframes svpop{from{transform:scale(.96); opacity:0}}
 @media (prefers-reduced-motion:reduce){.svpop{animation:none}}
 @media print{.svpop{display:none !important}}
 
@@ -2116,12 +2109,12 @@ window.M2 = {"issue": "2026-12-26", "range": "19–26.12", "total": 7, "art": ".
    נשלח רק בלחיצה על ״שליחה״. מה שלא יצא נשמר במכשיר ונשלח שוב; שורה כפולה מתבטלת בסיכום (report.py). */
 (function(){
   "use strict";
-  var SV = {"id": "sv1", "title": "סקר קצר על Migdal Update", "lead": "9 שאלות, בערך דקה. אפשר לדלג על כל שאלה.", "privacy": "התשובות נשמרות בלי שם, כדי לשפר את הגיליון. נא לא לכתוב כאן פרטים אישיים או מידע פנימי.", "repeat_days": 56, "popup": "preview", "questions": [{"id": "worth", "type": "scale", "text": "כמה הגיליון שווה את הזמן?", "min": "בכלל לא", "max": "מאוד"}, {"id": "new", "type": "one", "text": "כמה ממה שמופיע בגיליון חדש לך?", "options": [["most", "הרוב"], ["half", "בערך חצי"], ["few", "מעט"], ["none", "כמעט כלום"]]}, {"id": "used", "type": "many", "text": "מה יצא לך לעשות עם משהו מהגיליון?", "hint": "אפשר לבחור כמה", "options": [["meeting", "עלה בישיבה או בשיחה"], ["decision", "עזר בהחלטה או במשימה"], ["forward", "העברתי הלאה"], ["none", "עוד לא יצא"]], "exclusive": "none"}, {"id": "length", "type": "one", "text": "איך האורך?", "options": [["short", "קצר מדי"], ["right", "בדיוק"], ["long", "ארוך מדי"]]}, {"id": "format", "type": "one", "text": "איך נוח לך לצרוך אותו?", "options": [["read", "בקריאה"], ["listen", "בהאזנה"], ["both", "גם וגם"], ["skim", "רק הכותרות"]]}, {"id": "topics", "type": "many", "text": "על מה כדאי שיהיה יותר?", "hint": "אפשר לבחור כמה", "options": [["competitors", "מהלכים של המתחרים"], ["savings", "פנסיה, גמל וחיסכון"], ["insurance", "ביטוח כללי ובריאות"], ["banks", "בנקים, אשראי ופינטק"], ["ai", "AI וחדשנות"], ["regulation", "רגולציה"], ["world", "חו״ל"]]}, {"id": "trust", "type": "scale", "text": "כמה אפשר לסמוך על המידע בגיליון?", "min": "בכלל לא", "max": "לגמרי"}, {"id": "miss", "type": "one", "text": "אם הגיליון יפסיק לצאת, כמה הוא יחסר לך?", "options": [["very", "מאוד"], ["some", "קצת"], ["not", "לא יחסר"]]}, {"id": "change", "type": "text", "text": "מה הדבר האחד שכדאי לשנות או להוסיף?"}]}, FORM = "https://docs.google.com/forms/d/e/1FAIpQLSer8TcfY-pAcTXni724PGqFA2OpdS2VVyIx9VQIwmmgz84_hQ/formResponse", F = {"type": "entry.681001829", "issue": "entry.1921877366", "reviewer": "entry.586781876", "version": "entry.1261356637", "itemId": "entry.334186612", "itemTitle": "entry.538858533", "pillar": "entry.413681537", "verdict": "entry.1428956191", "reason": "entry.1298470883", "note": "entry.1559835549"};
+  var SV = {"id": "sv1", "title": "סקר קצר על Migdal Update", "lead": "9 שאלות, בערך דקה. אפשר לדלג על כל שאלה.", "privacy": "התשובות נשמרות בלי שם, כדי לשפר את הגיליון. נא לא לכתוב כאן פרטים אישיים או מידע פנימי.", "repeat_days": 56, "popup": "on", "questions": [{"id": "worth", "type": "scale", "text": "כמה הגיליון שווה את הזמן?", "min": "בכלל לא", "max": "מאוד"}, {"id": "new", "type": "one", "text": "כמה ממה שמופיע בגיליון חדש לך?", "options": [["most", "הרוב"], ["half", "בערך חצי"], ["few", "מעט"], ["none", "כמעט כלום"]]}, {"id": "used", "type": "many", "text": "מה יצא לך לעשות עם משהו מהגיליון?", "hint": "אפשר לבחור כמה", "options": [["meeting", "עלה בישיבה או בשיחה"], ["decision", "עזר בהחלטה או במשימה"], ["forward", "העברתי הלאה"], ["none", "עוד לא יצא"]], "exclusive": "none"}, {"id": "length", "type": "one", "text": "איך האורך?", "options": [["short", "קצר מדי"], ["right", "בדיוק"], ["long", "ארוך מדי"]]}, {"id": "format", "type": "one", "text": "איך נוח לך לצרוך אותו?", "options": [["read", "בקריאה"], ["listen", "בהאזנה"], ["both", "גם וגם"], ["skim", "רק הכותרות"]]}, {"id": "topics", "type": "many", "text": "על מה כדאי שיהיה יותר?", "hint": "אפשר לבחור כמה", "options": [["competitors", "מהלכים של המתחרים"], ["savings", "פנסיה, גמל וחיסכון"], ["insurance", "ביטוח כללי ובריאות"], ["banks", "בנקים, אשראי ופינטק"], ["ai", "AI וחדשנות"], ["regulation", "רגולציה"], ["world", "חו״ל"]]}, {"id": "trust", "type": "scale", "text": "כמה אפשר לסמוך על המידע בגיליון?", "min": "בכלל לא", "max": "לגמרי"}, {"id": "miss", "type": "one", "text": "אם הגיליון יפסיק לצאת, כמה הוא יחסר לך?", "options": [["very", "מאוד"], ["some", "קצת"], ["not", "לא יחסר"]]}, {"id": "change", "type": "text", "text": "מה הדבר האחד שכדאי לשנות או להוסיף?"}]}, FORM = "https://docs.google.com/forms/d/e/1FAIpQLSer8TcfY-pAcTXni724PGqFA2OpdS2VVyIx9VQIwmmgz84_hQ/formResponse", F = {"type": "entry.681001829", "issue": "entry.1921877366", "reviewer": "entry.586781876", "version": "entry.1261356637", "itemId": "entry.334186612", "itemTitle": "entry.538858533", "pillar": "entry.413681537", "verdict": "entry.1428956191", "reason": "entry.1298470883", "note": "entry.1559835549"};
   var ISSUE = document.body.dataset.issue || "", VERSION = document.body.dataset.skillVersion || "";
   /* אנונימי תמיד, גם כשהלינק נושא שם. רק שמות בדיקה עוברים, כדי שיסוננו */
   var fb = (new URLSearchParams(location.search).get("fb") || "").toLowerCase();
-  /* popup ב-questions.json: "on" לכולם · "preview" רק עם ?survey=popup בכתובת, נרשם כבדיקה ובלי זיכרון בין כניסות · "off" */
-  var PREVIEW = SV.popup === "preview" && new URLSearchParams(location.search).get("survey") === "popup";
+  /* popup ב-questions.json: "on" לכולם · "preview" רק עם ?survey=popup בכתובת · "off". עם ?survey=popup: נרשם כבדיקה ובלי זיכרון בין כניסות */
+  var PREVIEW = SV.popup !== "off" && new URLSearchParams(location.search).get("survey") === "popup";
   var WHO = PREVIEW ? "test" : ["tom", "smoketest", "smoke", "tester", "test"].indexOf(fb) >= 0 ? fb : "anon";
   var KEY = "wcb-sv:" + SV.id + (WHO === "anon" ? "" : ":" + WHO);
 
@@ -2278,7 +2271,7 @@ window.M2 = {"issue": "2026-12-26", "range": "19–26.12", "total": 7, "art": ".
       open();
     });
   }
-  /* ---------- הפופאפ: גיליון תחתון קטן, בלי לעצור את השמע ובלי לחסום את הדף ----------
+  /* ---------- הפופאפ: כרטיס באמצע המסך, בלי לעצור את השמע. לחיצה מחוץ לו או Escape = ״אחר כך״ ----------
      מתי: 6 שניות אחרי הכניסה, או 2 שניות אחרי Play, המוקדם מביניהם. ״אחר כך״ מחזיר אותו בסוף ההאזנה או בסוף הקריאה,
      ומי שיצא לפני כן יראה אותו בכניסה הבאה. ״דלג״ מסתיר עד הגיליון הבא. מי שכבר ענה לא רואה אותו. */
   var WAIT = 6, WAIT_AUDIO = 2, pop = null, popLater = null, read = 0, heard = 0, endRead = false, endAudio = false;
@@ -2295,8 +2288,8 @@ window.M2 = {"issue": "2026-12-26", "range": "19–26.12", "total": 7, "art": ".
   function popShow(){
     var again = shown > 0;
     shown += 1;
-    pop = el("div", "svpop"); pop.setAttribute("role", "region"); pop.setAttribute("aria-label", "הזמנה לסקר");
-    var say = el("div"); say.setAttribute("role", "status");
+    pop = el("div", "svpop"); pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "הזמנה לסקר"); pop.tabIndex = -1;
+    var say = el("div");
     say.appendChild(el("b", "", "נשמח לחוות דעת, כדי שנדע להשתפר"));
     say.appendChild(el("p", "", "סקר קצר של " + SV.questions.length + " שאלות, בערך דקה, בלי שם."));
     var row = el("div", "svpop-row"), go = btn("sv-go", "לסקר"), skip = btn("svpop-t", "דלג");
@@ -2313,13 +2306,19 @@ window.M2 = {"issue": "2026-12-26", "range": "19–26.12", "total": 7, "art": ".
     popLater = null;
     if (!again){
       popLater = btn("svpop-t", "");
-      popLater.addEventListener("click", function(){ later = playing() ? "audio" : "read"; popClose(); });
+      popLater.addEventListener("click", popDefer);
       popLabel(); row.appendChild(popLater);
     }
     row.appendChild(skip);
     pop.appendChild(say); pop.appendChild(row);
     document.body.appendChild(pop);
+    pop.focus({ preventScroll:true });
   }
+  function popDefer(){ later = playing() ? "audio" : "read"; popClose(); }
+  document.addEventListener("click", function(e){
+    if (pop && !pop.contains(e.target) && !e.target.closest("#np, #plAudio, [data-listen]")) { e.preventDefault(); e.stopPropagation(); popDefer(); }
+  }, true);
+  document.addEventListener("keydown", function(e){ if (pop && e.key === "Escape") popDefer(); });
   function popTick(){
     if (pop) { popLabel(); if (!form.hidden) popClose(); return; }
     if (skipped || shown >= 2 || (!PREVIEW && recent()) || (PREVIEW && st.n)) return;
